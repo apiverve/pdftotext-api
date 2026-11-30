@@ -30,7 +30,7 @@ class pdftotextWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/pdftotext';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"pdf":{"type":"string","required":false}};
+        this.validationRules = {"pdf":{"type":"string","required":false},"ocr":{"type":"boolean","required":false},"language":{"type":"string","required":false,"maxLength":40}};
     }
 
     /**

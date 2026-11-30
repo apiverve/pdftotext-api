@@ -21,7 +21,13 @@ var filePath = '/path/to/pdf.pdf';
 // Make the API request using callback
 console.log('Making request to PDF to Text API...\n');
 
-api.executeWithFile(filePath, function (error, data) {
+api.executeWithFile(filePath,
+    {
+        fields: {
+        ocr: 'true',
+        language: 'en'
+        }
+    }, function (error, data) {
     if (error) {
         console.error('Error occurred:');
         if (error.error) {

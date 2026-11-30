@@ -1,6 +1,6 @@
 # PDF to Text API
 
-PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Paid plans add the text of each page separately and the document metadata, such as title, author and creation date.
+PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Scanned pages can be read with OCR on request (ocr=true). Paid plans add the text of each page separately, more OCR pages per call and the document metadata, such as title, author and creation date.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/pdftotext.svg)](https://www.npmjs.com/package/@apiverve/pdftotext)
 
@@ -61,6 +61,24 @@ api.executeWithFile('/path/to/file.pdf', options, callback);
 **Accepted file types:** .pdf
 **Maximum file size:** 10 MB
 
+### Available Parameters
+
+Pass additional parameters via `options.fields`:
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `ocr` | boolean | Read pages that have no text layer (scanned pages) with OCR. Pages with a text layer keep it. 1 page per call on the Free plan, 3 on paid plans. Each OCR page is billed as one more call. Off when omitted |
+| `language` | string | OCR language, one or more of en, es, fr, de, pt, it, nl, ru, ja, zh, ko, ar, hi separated by commas, such as de,fr. English when omitted; used only with ocr |
+
+```javascript
+api.executeWithFile('/path/to/file', {
+    fields: {
+        ocr: 'true',
+        language: 'en'
+    }
+});
+```
+
 ---
 
 ### Perform Request
@@ -72,7 +90,13 @@ Using the API is simple. All you have to do is make a request. The API will retu
 // You can pass a file path, Buffer, or ReadStream
 var filePath = '/path/to/pdf.pdf';
 
-api.executeWithFile(filePath, function (error, data) {
+api.executeWithFile(filePath,
+    {
+        fields: {
+        ocr: 'true',
+        language: 'en'
+        }
+    }, function (error, data) {
     if (error) {
         return console.error(error);
     } else {
@@ -92,7 +116,7 @@ You can also use promises to make requests. The API returns a promise that you c
 // You can pass a file path, Buffer, or ReadStream
 var filePath = '/path/to/pdf.pdf';
 
-api.executeWithFile(filePath)
+api.executeWithFile(filePath, { fields: { /* parameters */ } })
     .then(data => {
         console.log(data);
     })
@@ -114,7 +138,7 @@ async function makeRequest() {
 var filePath = '/path/to/pdf.pdf';
 
     try {
-        const data = await api.executeWithFile(filePath);
+        const data = await api.executeWithFile(filePath, { fields: { /* parameters */ } });
         console.log(data);
     } catch (error) {
         console.error(error);
