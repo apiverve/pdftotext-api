@@ -1,6 +1,6 @@
 # [PDF to Text API](https://apiverve.com/marketplace/pdftotext?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Paid plans add the text of each page separately and the document metadata, such as title, author and creation date.
+PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Scanned pages can be read with OCR on request (ocr&#x3D;true). Paid plans add the text of each page separately, more OCR pages per call and the document metadata, such as title, author and creation date.
 
 The PDF to Text API provides a simple, reliable way to integrate pdf to text functionality into your applications. Built for developers who need production-ready pdf to text capabilities without the complexity of building from scratch.
 

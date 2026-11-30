@@ -4,8 +4,9 @@ info:
   description: >-
     PDF to Text extracts the text layer of a PDF, uploaded or fetched from a
     URL, and returns it as plain text with the page, word and character counts.
-    Paid plans add the text of each page separately and the document metadata,
-    such as title, author and creation date.
+    Scanned pages can be read with OCR on request (ocr=true). Paid plans add the
+    text of each page separately, more OCR pages per call and the document
+    metadata, such as title, author and creation date.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -23,7 +24,28 @@ paths:
       summary: PDF to Text
       description: Extract the text from an uploaded PDF or a PDF URL
       operationId: pdftotext
-      parameters: []
+      parameters:
+        - name: ocr
+          in: query
+          schema:
+            type: boolean
+          required: false
+          description: >-
+            Read pages that have no text layer (scanned pages) with OCR. Pages
+            with a text layer keep it. 1 page per call on the Free plan, 3 on
+            paid plans. Each OCR page is billed as one more call. Off when
+            omitted
+          example: true
+        - name: language
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            OCR language, one or more of en, es, fr, de, pt, it, nl, ru, ja, zh,
+            ko, ar, hi separated by commas, such as de,fr. English when omitted;
+            used only with ocr
+          example: en
       responses:
         '200':
           description: Successful Response
