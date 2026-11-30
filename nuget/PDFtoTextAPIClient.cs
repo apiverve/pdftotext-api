@@ -67,7 +67,9 @@ namespace APIVerve.API.PDFtoText
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "pdf", new ValidationRule { Type = "string", Required = false } }
+            { "pdf", new ValidationRule { Type = "string", Required = false } },
+            { "ocr", new ValidationRule { Type = "boolean", Required = false } },
+            { "language", new ValidationRule { Type = "string", Required = false, MaxLength = 40 } }
         };
 
         /// <summary>Format validation patterns</summary>
