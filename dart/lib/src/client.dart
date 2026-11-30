@@ -51,7 +51,9 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/pdftotext?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [pdf] - The PDF file to read (up to 10 MB), or a public PDF URL
+/// * [pdf] - The PDF file to read (up to 10 MB), or a public PDF URL. GitHub, Google Drive and Dropbox share links are turned into their direct download, and a missing https:// is added
+/// * [ocr] - Read pages that have no text layer (scanned pages) with OCR. Pages with a text layer keep it. 1 page per call on the Free plan, 3 on paid plans. Each OCR page is billed as one more call. Off when omitted
+/// * [language] - OCR language, one or more of en, es, fr, de, pt, it, nl, ru, ja, zh, ko, ar, hi separated by commas, such as de,fr. English when omitted; used only with ocr [maxLength: 40]
 class PdftotextClient {
   final String apiKey;
   final String baseUrl;
@@ -60,6 +62,8 @@ class PdftotextClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'pdf': ValidationRule(type: 'string', required: false),
+    'ocr': ValidationRule(type: 'boolean', required: false),
+    'language': ValidationRule(type: 'string', required: false, maxLength: 40),
   };
 
   PdftotextClient(this.apiKey, {

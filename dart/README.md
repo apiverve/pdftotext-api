@@ -1,6 +1,6 @@
 # PDF to Text API - Dart/Flutter Client
 
-PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Paid plans add the text of each page separately and the document metadata, such as title, author and creation date.
+PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Scanned pages can be read with OCR on request (ocr=true). Paid plans add the text of each page separately, more OCR pages per call and the document metadata, such as title, author and creation date.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_pdftotext.svg)](https://pub.dev/packages/apiverve_pdftotext)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_pdftotext: ^1.2.6
+  apiverve_pdftotext: ^1.2.7
 ```
 
 Then run:
