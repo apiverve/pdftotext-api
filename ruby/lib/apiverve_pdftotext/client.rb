@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'pdf' => { type: 'string', required: false } }
+      VALIDATION_RULES = { 'pdf' => { type: 'string', required: false }, 'ocr' => { type: 'boolean', required: false }, 'language' => { type: 'string', required: false, max_length: 40 } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
