@@ -34,7 +34,9 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'pdf' => ['type' => 'string', 'required' => false]
+        'pdf' => ['type' => 'string', 'required' => false],
+        'ocr' => ['type' => 'boolean', 'required' => false],
+        'language' => ['type' => 'string', 'required' => false, 'maxLength' => 40]
     ];
 
     /**

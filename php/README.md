@@ -1,6 +1,6 @@
 # PDF to Text API - PHP Package
 
-PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Paid plans add the text of each page separately and the document metadata, such as title, author and creation date.
+PDF to Text extracts the text layer of a PDF, uploaded or fetched from a URL, and returns it as plain text with the page, word and character counts. Scanned pages can be read with OCR on request (ocr=true). Paid plans add the text of each page separately, more OCR pages per call and the document metadata, such as title, author and creation date.
 
 ## Installation
 
@@ -27,7 +27,11 @@ use APIVerve\Pdftotext\Client;
 $client = new Client('YOUR_API_KEY');
 
 // Make a request
-$response = $client->execute(['pdf' => 'https://raw.githubusercontent.com/mozilla/pdf.js/master/test/pdfs/basicapi.pdf']);
+$response = $client->execute([
+    'pdf' => '',
+    'ocr' => true,
+    'language' => 'en'
+]);
 
 // Print the response
 print_r($response);
